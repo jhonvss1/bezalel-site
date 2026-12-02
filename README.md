@@ -1,53 +1,55 @@
-# Bezalel — site
+# Bezalel Software — site institucional
 
-Página estática única. Sem build, sem dependências. Fontes (Fraunces e Inter) vêm do Google Fonts.
+Site estático, sem build e sem dependências. Domínio: **https://bezalelsoftware.com.br**. A fonte Inter vem do Google Fonts.
 
 ## Arquivos
 
-- `index.html`: a página inteira (CSS dentro dela)
-- `og.png`: imagem de prévia (1200x630) que aparece quando o link é compartilhado
-- `robots.txt` e `sitemap.xml`: para o Google
-- Em todos eles, `DOMINIO` é um marcador. Troque pelo domínio real antes de publicar.
+| Arquivo | Para que serve |
+|---|---|
+| `index.html` | Página principal (serviços, processo, cases, sobre, contato) |
+| `privacidade.html` | Política de privacidade (LGPD), servida em `/privacidade` |
+| `404.html` | Página de erro, usada automaticamente pelo Cloudflare Pages |
+| `estilo.css` | Estilo compartilhado pelas páginas |
+| `og.png` | Imagem de prévia (1200x630) para WhatsApp, LinkedIn etc. |
+| `favicon-32.png`, `apple-touch-icon.png`, `logo/` | Ícones |
+| `robots.txt`, `sitemap.xml` | Indexação no Google |
+| `_headers` | Cabeçalhos de segurança e `noindex` na pasta `instagram/` |
+| `_redirects` | Tira do ar a pasta `instagram/` e o README (mandam para a home) |
+| `functions/_middleware.js` | 301 de `www.` e do endereço antigo `bezalel.braggo.com.br` para o domínio principal |
+| `instagram/` | Artes das redes sociais. **Não faz parte do site** e fica bloqueada pelos arquivos acima |
 
-## 1. Trocar o marcador do domínio
+## Contato e formulário
 
-Exemplo com `bezalel.dev` (Git Bash, dentro desta pasta):
+- **WhatsApp**: os links usam `wa.me/5579991377750` (2 vezes em `index.html`) e o telefone também está nos dados estruturados. Para trocar o número, mude nos três lugares.
+- **Formulário**: envia por JavaScript para o Formspree (`https://formspree.io/f/mzerngql`). O e-mail que recebe as mensagens e o limite do plano gratuito (50 por mês) ficam configurados no painel do Formspree. Na primeira mensagem enviada do domínio novo, o Formspree pode pedir confirmação por e-mail; se aparecer em "Restrict to domain", adicione `bezalelsoftware.com.br`.
 
-```bash
-sed -i 's/DOMINIO/bezalel.dev/g' index.html robots.txt sitemap.xml
-```
+Quando tiver o e-mail com o domínio (ex.: `contato@bezalelsoftware.com.br`), troque o e-mail atual em `index.html`, `privacidade.html` e nos dados estruturados (`<script type="application/ld+json">`). O Cloudflare Email Routing cria esse endereço de graça e encaminha para o seu e-mail atual.
 
-No PowerShell:
+## Publicar no Cloudflare Pages
 
-```powershell
-Get-ChildItem index.html, robots.txt, sitemap.xml | ForEach-Object {
-  (Get-Content $_ -Raw -Encoding utf8) -replace 'DOMINIO', 'bezalel.dev' | Set-Content $_ -Encoding utf8
-}
-```
+O projeto precisa estar ligado ao GitHub (Connect to Git). O upload manual por arrastar a pasta **não** roda a pasta `functions/`, e aí o redirecionamento do domínio antigo não funciona.
 
-## 2. Publicar no Cloudflare Pages
+- Framework preset: None. Build command: vazio. Build output directory: `/`.
 
-1. Crie um repositório novo no GitHub só para esta pasta (por exemplo `bezalel-site`). Não use o repositório do Braggo.
-2. No painel do Cloudflare: Workers e Pages, Create, Pages, Connect to Git, escolha o repositório.
-3. Framework preset: None. Build command: vazio. Build output directory: `/`.
-4. Ao terminar, o site fica em `nome-do-projeto.pages.dev`. Confira antes de ligar o domínio.
+### Domínio
 
-Alternativa sem Git: em Pages, Upload assets, e arraste esta pasta.
+1. Registre `bezalelsoftware.com.br` no Registro.br e, no Cloudflare, adicione o domínio (Add a site). Troque os servidores DNS no Registro.br pelos que o Cloudflare indicar.
+2. No projeto do Pages: Custom domains, adicione `bezalelsoftware.com.br` **e** `www.bezalelsoftware.com.br`.
+3. Mantenha `bezalel.braggo.com.br` também como domínio do projeto: o middleware responde com 301 para o domínio novo, e o Google transfere o que já foi indexado.
 
-## 3. Ligar o domínio próprio
+## Google
 
-No projeto do Pages: Custom domains, Set up a domain. Se o domínio estiver no Registro.br, aponte os DNS para o Cloudflare ou crie o registro CNAME que o painel indicar. O HTTPS é automático.
-
-## 4. Google
-
-1. Abra o Google Search Console e adicione o domínio.
-2. Envie `https://SEU-DOMINIO/sitemap.xml` em Sitemaps.
-3. Em Inspeção de URL, cole a página inicial e peça indexação.
-4. Coloque o link do site no perfil do GitHub e do LinkedIn. Links de fora ajudam o Google a achar e confiar na página.
+1. No Google Search Console, adicione uma propriedade do tipo **Domínio** com `bezalelsoftware.com.br`. A verificação é por um registro TXT no DNS: copie o valor e crie o registro em Cloudflare, DNS, Records.
+2. Em Sitemaps, envie `https://bezalelsoftware.com.br/sitemap.xml`.
+3. Em Inspeção de URL, cole `https://bezalelsoftware.com.br/` e clique em Solicitar indexação.
+4. Se a propriedade antiga (`bezalel.braggo.com.br`) estiver no Search Console, use Configurações, **Mudança de endereço**, apontando para o domínio novo.
+5. Crie um **Perfil da Empresa no Google** (Google Business Profile) como empresa de área de atendimento em Nossa Senhora do Socorro, SE, com o site. É o que mais ajuda a aparecer em buscas locais.
+6. Coloque o link do site no Instagram, no LinkedIn e no Braggo. Links externos ajudam o Google a achar e confiar na página.
 
 A página costuma aparecer em alguns dias, às vezes em semanas.
 
-## Pendências
+## Manutenção
 
-- Seção "Projetos próprios" removida de propósito, porque ainda não há projeto publicado além do Braggo. Quando o primeiro sair, voltam a seção, o item do menu e o texto do hero sobre projetos próprios.
-- Depois de publicar, teste a prévia do link colando o endereço no LinkedIn Post Inspector. WhatsApp e LinkedIn guardam a prévia em cache, então demora a atualizar se você mudar a imagem.
+- Ao mudar o conteúdo, atualize `<lastmod>` no `sitemap.xml`.
+- Ao trocar `og.png`, aumente o `?v=` nas meta tags de `index.html`. WhatsApp e LinkedIn guardam a prévia em cache. Para conferir, use o LinkedIn Post Inspector.
+- Quando houver CNPJ e razão social, coloque no rodapé das três páginas e na seção 1 da política de privacidade.

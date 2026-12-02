@@ -1,0 +1,16 @@
+// Manda todo acesso para o domínio principal (sem www) com 301.
+// Cobre o endereço antigo (bezalel.braggo.com.br) e o www.
+// Os endereços *.pages.dev e localhost continuam funcionando, para pré-visualização.
+const PRINCIPAL = 'bezalelsoftware.com.br';
+const REDIRECIONAR = ['www.bezalelsoftware.com.br', 'bezalel.braggo.com.br'];
+
+export async function onRequest({ request, next }) {
+  const url = new URL(request.url);
+  if (REDIRECIONAR.includes(url.hostname)) {
+    url.hostname = PRINCIPAL;
+    url.protocol = 'https:';
+    url.port = '';
+    return Response.redirect(url.toString(), 301);
+  }
+  return next();
+}
