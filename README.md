@@ -20,7 +20,7 @@ Site estático, sem build e sem dependências. Domínio: **https://bezalelsoftwa
 
 ## Contato e formulário
 
-- **WhatsApp**: os links usam `wa.me/5579991377750` (2 vezes em `index.html`) e o telefone também está nos dados estruturados. Para trocar o número, mude nos três lugares.
+- **WhatsApp**: os links usam `wa.me/5579998705217` (2 vezes em `index.html`) e o telefone também está nos dados estruturados. Para trocar o número, mude nos três lugares.
 - **Formulário**: envia por JavaScript para o Formspree (`https://formspree.io/f/mzerngql`). O e-mail que recebe as mensagens e o limite do plano gratuito (50 por mês) ficam configurados no painel do Formspree. Na primeira mensagem enviada do domínio novo, o Formspree pode pedir confirmação por e-mail; se aparecer em "Restrict to domain", adicione `bezalelsoftware.com.br`.
 
 - **E-mail**: `contato@bezalelsoftware.com.br`, em `index.html` (contato, rodapé, mensagem de erro do formulário e dados estruturados) e `privacidade.html`. O endereço é criado no Cloudflare Email Routing, que encaminha as mensagens para a caixa pessoal.
