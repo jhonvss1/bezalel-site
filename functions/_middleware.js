@@ -1,8 +1,10 @@
 // Manda todo acesso para o domínio principal (sem www) com 301.
-// Cobre o endereço antigo (bezalel.braggo.com.br) e o www.
 // Os endereços *.pages.dev e localhost continuam funcionando, para pré-visualização.
+// O endereço antigo (bezalel.braggo.com.br) está fora da lista de propósito enquanto
+// o DNS de bezalelsoftware.com.br propaga. Quando o domínio novo abrir, recoloque
+// 'bezalel.braggo.com.br' na lista para o Google transferir a indexação.
 const PRINCIPAL = 'bezalelsoftware.com.br';
-const REDIRECIONAR = ['www.bezalelsoftware.com.br', 'bezalel.braggo.com.br'];
+const REDIRECIONAR = ['www.bezalelsoftware.com.br'];
 
 export async function onRequest({ request, next }) {
   const url = new URL(request.url);
